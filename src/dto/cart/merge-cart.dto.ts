@@ -1,6 +1,6 @@
 // src/cart/dto/merge-cart.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
-import { IsArray, IsString, IsNumber } from 'class-validator';
+import { IsArray, IsString, IsNumber, IsOptional } from 'class-validator';
 
 export class CartItemDto {
   @ApiProperty()
@@ -10,6 +10,11 @@ export class CartItemDto {
   @ApiProperty()
   @IsNumber()
   quantity: number;
+
+  @ApiProperty({ required: false })
+  @IsString()
+  @IsOptional()
+  size?: string;
 }
 
 export class MergeCartDto {

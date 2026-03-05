@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { IsOptional, IsString } from 'class-validator';
 import { ProductResponseDto } from '../product/product-response.dto';
 
 /**
@@ -28,6 +29,15 @@ export class CartItemResponseDto {
     example: 2,
   })
   quantity: number;
+
+  @ApiProperty({
+    description: 'Size of the product',
+    example: 'M',
+    nullable: true,
+  })
+  @IsString()
+  @IsOptional()
+  size?: string | null;
 
   @ApiProperty({
     description: 'Product details',

@@ -35,10 +35,43 @@ export class ProductResponseDto {
   categoryId: string;
 
   @ApiProperty({
-    description: 'Product image',
-    example: 'image.jpg',
+    description: 'Product images',
+    example: ['image1.jpg', 'image2.jpg'],
+    nullable: true,
   })
-  imageUrl: string | null;
+  imageUrl: string[] | null;
+  @ApiProperty({
+    description: 'Product sizes',
+    example: ['S', 'M', 'L'],
+    nullable: true,
+  })
+  sizes: string[] | null;
+
+  @ApiProperty({
+    description: 'Comparison price',
+    example: 120,
+    nullable: true,
+  })
+  comparePrice: number | null;
+
+  @ApiProperty({
+    description: 'Is product featured',
+    example: false,
+  })
+  isFeatured: boolean;
+
+  @ApiProperty({
+    description: 'Product rating',
+    example: 4.5,
+  })
+  rating: number;
+
+  @ApiProperty({
+    description: 'Product reviews',
+    example: 'Good product',
+    nullable: true,
+  })
+  reviews: string | null;
 
   @ApiProperty({ description: 'Product active status' })
   isActive: boolean;
@@ -48,18 +81,6 @@ export class ProductResponseDto {
     example: 'wh-100',
   })
   sku: string;
-
-  //   @ApiProperty({ description: 'Product Rating', example: 4.5, required: true })
-  //   @IsNumber()
-  //   @IsNotEmpty()
-  //   rating: number;
-
-  //   @ApiProperty({
-  //     description: 'product reveiws',
-  //     example: ' very useful product',
-  //   })
-
-  //   reviews: string;
 
   @ApiProperty({
     description: 'product created at',

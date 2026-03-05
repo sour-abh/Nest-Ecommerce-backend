@@ -54,6 +54,15 @@ class OrderItemDto {
   @Type(() => Number)
   @IsNotEmpty()
   price: number;
+
+  @ApiProperty({
+    description: 'Product size',
+    example: 'M',
+    required: false,
+  })
+  @IsOptional()
+  @IsString()
+  size?: string;
 }
 
 export class CreateOrderDto {

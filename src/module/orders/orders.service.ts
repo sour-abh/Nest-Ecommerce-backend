@@ -77,6 +77,7 @@ export class OrdersService {
               productId: item.productId,
               quantity: item.quantity,
               price: item.price,
+              size: item.size,
             })),
           },
         },
@@ -357,7 +358,7 @@ export class OrdersService {
       createdAt: order.createdAt,
       updatedAt: order.updatedAt,
       cartId: order.cartId,
-      orderItems: order.orderItems.map((item) => ({
+      orderItems: order.orderItems.map((item: any) => ({
         id: item.id,
         orderId: item.orderId,
         productId: item.productId,
@@ -365,6 +366,7 @@ export class OrdersService {
         quantity: item.quantity,
         price: Number(item.price),
         subTotal: Number(item.price) * item.quantity,
+        size: item.size,
         createdAt: item.createdAt,
         updatedAt: item.updatedAt,
       })),

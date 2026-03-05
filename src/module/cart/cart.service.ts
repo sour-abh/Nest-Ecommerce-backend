@@ -27,7 +27,7 @@ export class CartService {
     userId: string,
     addToCartDto: CreateCartDto,
   ): Promise<CartResponseDto> {
-    const { productId, quantity } = addToCartDto;
+    const { productId, quantity, size } = addToCartDto;
 
     const product = await this.prisma.products.findUnique({
       where: { id: productId },
@@ -43,12 +43,11 @@ export class CartService {
 
     const cart = await this.getOrCreateActiveCart(userId);
 
-    const existingItem = await this.prisma.cartItem.findUnique({
+    const existingItem = await (this.prisma.cartItem as any).findFirst({
       where: {
-        cartId_productId: {
-          cartId: cart.id,
-          productId,
-        },
+        cartId: cart.id,
+        productId,
+        size: size || null,
       },
     });
 
@@ -66,12 +65,13 @@ export class CartService {
         data: { quantity: newQuantity },
       });
     } else {
-      await this.prisma.cartItem.create({
+      await (this.prisma.cartItem as any).create({
         data: {
           cartId: cart.id,
           productId,
           quantity,
           price: product.price,
+          size: size || null,
         },
       });
     }
@@ -158,7 +158,7 @@ export class CartService {
    */
   async mergeCart(
     userId: string,
-    items: { productId: string; quantity: number }[],
+    items: { productId: string; quantity: number; size?: string }[],
   ): Promise<CartResponseDto> {
     if (!items || items.length === 0) {
       return this.getOrCreateActiveCart(userId);
@@ -169,6 +169,7 @@ export class CartService {
         await this.addToCart(userId, {
           productId: item.productId,
           quantity: item.quantity,
+          size: item.size,
         });
       } catch (err) {
         console.warn(
@@ -191,6 +192,7 @@ export class CartService {
         cartId: item.cartId,
         productId: item.productId,
         quantity: item.quantity,
+        size: item.size,
         product: {
           ...item.product,
           price: Number(item.product.price),

@@ -28,10 +28,15 @@ export class ProductsService {
     }
 
     const { ...productData } = createProductDto;
-    const product = await this.prisma.products.create({
+    const product = await (this.prisma.products as any).create({
       data: {
         ...productData,
         price: new Prisma.Decimal(createProductDto.price),
+        comparePrice: createProductDto.comparePrice
+          ? new Prisma.Decimal(createProductDto.comparePrice)
+          : null,
+        imageUrl: createProductDto.imageUrl || [],
+        sizes: createProductDto.sizes || [],
       },
       include: {
         category: true,
@@ -125,20 +130,22 @@ export class ProductsService {
       }
     }
 
-    const updateProduct = await this.prisma.products.update({
+    const updateProduct = await (this.prisma.products as any).update({
       where: { id },
       data: {
         ...updateProductDto,
-        price:
-          updateProductDto &&
-          updateProductDto.price &&
-          new Prisma.Decimal(updateProductDto.price),
+        price: updateProductDto?.price
+          ? new Prisma.Decimal(updateProductDto.price)
+          : undefined,
+        comparePrice: updateProductDto?.comparePrice
+          ? new Prisma.Decimal(updateProductDto.comparePrice)
+          : undefined,
       },
       include: {
         category: true,
       },
     });
-    return this.formatProduct(updateProduct);
+    return this.formatProduct(updateProduct as any);
   }
 
   //Update Stock
@@ -196,13 +203,25 @@ export class ProductsService {
     });
     return { message: `Product b id ${id} deleted successfully` };
   }
-  private formatProduct(
-    product: Products & { category: Category },
-  ): ProductResponseDto {
+  private formatProduct(product: any): ProductResponseDto {
     return {
-      ...product,
+      id: product.id,
+      name: product.name,
+      description: product.description,
       price: Number(product.price),
-      category: product.category.name,
+      stock: product.stock,
+      categoryId: product.categoryId,
+      imageUrl: product.imageUrl,
+      sizes: product.sizes,
+      isActive: product.isActive,
+      sku: product.sku,
+      createdAt: product.createdAt,
+      updatedAt: product.updatedAt,
+      comparePrice: product.comparePrice ? Number(product.comparePrice) : null,
+      isFeatured: product.isFeatured,
+      rating: product.rating,
+      reviews: product.reviews,
+      category: product.category?.name || '',
     };
   }
 }

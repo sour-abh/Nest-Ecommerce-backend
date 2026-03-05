@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsNumber, Min } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsNumber,
+  Min,
+  IsOptional,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 
 /**
@@ -23,4 +29,13 @@ export class CreateCartDto {
   @Min(1)
   @Type(() => Number)
   quantity: number;
+
+  @ApiProperty({
+    description: 'Size of the product (if applicable)',
+    example: 'M',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  size?: string | null;
 }

@@ -59,6 +59,15 @@ class OrderItemResponseDto {
   subTotal: number;
 
   @ApiProperty({
+    description: 'Product size',
+    example: 'M',
+    nullable: true,
+  })
+  @IsString()
+  @IsOptional()
+  size?: string;
+
+  @ApiProperty({
     description: 'Created At',
     type: Date,
   })

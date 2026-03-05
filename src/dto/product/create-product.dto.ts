@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsArray,
   IsBoolean,
   IsNotEmpty,
   IsNumber,
@@ -53,13 +54,25 @@ export class CreateProductDto {
   stock: number;
 
   @ApiProperty({
-    description: 'Product image',
-    example: 'image.jpg',
+    description: 'Product images',
+    example: ['image1.jpg', 'image2.jpg'],
+    required: false,
+    type: [String],
+  })
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  imageUrl?: string[];
+
+  @ApiProperty({
+    description: 'Product sizes',
+    example: ['S', 'M', 'L'],
     required: false,
   })
-  @IsString()
+  @IsArray()
+  @IsString({ each: true })
   @IsOptional()
-  imageUrl?: string;
+  sizes?: string[];
 
   @ApiProperty({
     description: 'Product category id',
@@ -90,6 +103,49 @@ export class CreateProductDto {
   @IsString()
   @IsNotEmpty()
   sku: string;
+
+  @ApiProperty({
+    description: 'Comparison price (e.g., original price before discount)',
+    example: 120,
+    required: false,
+    minimum: 0,
+  })
+  @Min(0)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsOptional()
+  @Type(() => Number)
+  comparePrice?: number;
+
+  @ApiProperty({
+    description: 'Is the product featured?',
+    example: false,
+    default: false,
+    required: false,
+  })
+  @IsBoolean()
+  @IsOptional()
+  @Type(() => Boolean)
+  isFeatured?: boolean;
+
+  @ApiProperty({
+    description: 'Product Rating',
+    example: 4.5,
+    required: false,
+    default: 0,
+  })
+  @IsNumber()
+  @IsOptional()
+  @Type(() => Number)
+  rating?: number;
+
+  @ApiProperty({
+    description: 'product reviews',
+    example: 'very useful product',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  reviews?: string;
 
   //   @ApiProperty({
   //     description: 'product category',

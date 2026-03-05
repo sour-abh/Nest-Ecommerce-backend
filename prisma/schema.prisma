@@ -16,6 +16,13 @@ enum Role {
   USER
   ADMIN
 }
+enum Size {
+  S
+  M
+  L
+  XL
+  XXL
+}
 enum OrderStatus {
   PENDING
   PROCESSING
@@ -111,13 +118,16 @@ model Products{
   id        String   @id @default(uuid())
   name      String
   price     Decimal @db.Decimal(10,2)
-  imageUrl     String?
+  imageUrl     String[]
+  sizes        String[]
+  comparePrice Decimal? @db.Decimal(10,2)
   description String?
   isActive  Boolean @default(true)
   sku       String @unique
   stock     Int @default(0)
   rating    Float @default(0)
   reviews   String?
+  isFeatured Boolean @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   orderItems OrderItem[]
@@ -138,6 +148,7 @@ model OrderItem {
   productId String
   quantity  Int
   price     Decimal @db.Decimal(10,2)
+  size      String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   order     Order    @relation(fields: [orderId], references: [id],onDelete: Cascade)
@@ -153,11 +164,12 @@ model CartItem {
   productId String
   quantity  Int @default(1)
   price     Decimal @db.Decimal(10,2)
+  size      String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   cart      Cart     @relation(fields: [cartId], references: [id],onDelete: Cascade)
   product   Products @relation(fields: [productId], references: [id],onDelete: Cascade)
-  @@unique([cartId, productId])
+  @@unique([cartId, productId, size])
   @@index([cartId])
   @@index([productId])
   @@map("cart_items")
